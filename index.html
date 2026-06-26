@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="江懿宸的單頁個人電子名片。">
+  <title>江懿宸 | 個人電子名片</title>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <canvas id="motionField" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="回到首頁">
+      <span class="brand-mark">江</span>
+      <span data-i18n="brand">江懿宸</span>
+    </a>
+
+    <nav class="site-nav" aria-label="主要導覽">
+      <a href="#about" data-i18n="navAbout">關於</a>
+      <a href="#life" data-i18n="navLife">亮點</a>
+      <a href="#contact" data-i18n="navContact">聯絡</a>
+    </nav>
+
+    <div class="actions" aria-label="偏好設定">
+      <button class="icon-button" id="themeToggle" type="button" aria-label="切換深淺色主題" title="切換主題">
+        <span class="sun" aria-hidden="true"></span>
+        <span class="moon" aria-hidden="true"></span>
+      </button>
+      <button class="text-button" id="langToggle" type="button" aria-label="Switch language">EN</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <p class="eyebrow" data-i18n="eyebrow">來自桃園的學生 / 桌球愛好者</p>
+        <h1 id="heroTitle" data-i18n="heroTitle">江懿宸</h1>
+        <p class="hero-line" data-i18n="heroLine">我是來自桃園的江懿宸，喜歡在球桌上練反應，也喜歡把日常整理成有節奏的作品。</p>
+        <div class="hero-actions">
+          <a class="primary-link" href="#contact" data-i18n="heroCta">聯絡我</a>
+          <a class="secondary-link" href="#about" data-i18n="heroAlt">看看故事</a>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-label="江懿宸的抽象人物視覺">
+        <div class="art-ring art-ring-one" aria-hidden="true"></div>
+        <div class="art-ring art-ring-two" aria-hidden="true"></div>
+        <svg class="portrait" role="img" aria-label="抽象霓虹風格的人物電子名片主視覺" viewBox="0 0 900 1100" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="portraitAura" cx="50%" cy="20%" r="72%">
+              <stop offset="0" stop-color="#dff7ff"/>
+              <stop offset=".42" stop-color="#77d7ff"/>
+              <stop offset=".72" stop-color="#5b63ff"/>
+              <stop offset="1" stop-color="#040508"/>
+            </radialGradient>
+            <linearGradient id="portraitBody" x1="0" x2="1" y1="0" y2="1">
+              <stop stop-color="#ffffff"/>
+              <stop offset=".45" stop-color="#c7eaff"/>
+              <stop offset="1" stop-color="#ff6fbd"/>
+            </linearGradient>
+            <filter id="portraitGlow">
+              <feGaussianBlur stdDeviation="18" result="blur"/>
+              <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+          </defs>
+          <rect width="900" height="1100" rx="72" fill="#070a0f"/>
+          <circle cx="450" cy="378" r="350" fill="url(#portraitAura)" opacity=".9"/>
+          <path d="M150 828c55-142 168-220 300-220s245 78 300 220c20 51-18 106-73 106H223c-55 0-93-55-73-106z" fill="url(#portraitBody)" opacity=".86"/>
+          <circle cx="450" cy="406" r="154" fill="#f4fbff"/>
+          <path d="M286 366c22-132 115-221 243-186 91 24 135 92 128 190-57-71-140-64-194-42-72 29-121 8-177 38z" fill="#101623"/>
+          <circle cx="394" cy="425" r="13" fill="#101623"/>
+          <circle cx="506" cy="425" r="13" fill="#101623"/>
+          <path d="M393 492c42 34 92 34 134 0" fill="none" stroke="#101623" stroke-width="18" stroke-linecap="round"/>
+          <g filter="url(#portraitGlow)" opacity=".9">
+            <path d="M104 780c150-95 255-121 397-92 130 27 207-6 299-73" fill="none" stroke="#00e5ff" stroke-width="10" stroke-linecap="round"/>
+            <path d="M145 270c132-117 277-140 433-70 76 34 129 27 194-10" fill="none" stroke="#ff4fc3" stroke-width="8" stroke-linecap="round"/>
+            <path d="M241 976c129-67 281-69 441-8" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+          </g>
+          <text x="450" y="1030" font-family="Arial, sans-serif" font-size="54" font-weight="700" text-anchor="middle" fill="#ffffff">CHIANG YICHEN</text>
+        </svg>
+        <div class="orbital orbital-one place-mark" aria-hidden="true">
+          <span>From</span>
+          <strong>Taoyuan</strong>
+          <small>桃園</small>
+        </div>
+        <div class="orbital orbital-two sport-mark" aria-hidden="true">
+          <span>Passion</span>
+          <strong>Table</strong>
+          <small>Tennis / 10 yrs</small>
+        </div>
+        <div class="orbital orbital-three birth-mark" aria-hidden="true">
+          <span>Born</span>
+          <strong>2008</strong>
+          <small>03 / 27</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-section" aria-label="個人快速資料">
+      <div class="stat">
+        <span class="stat-number" data-count="170">0</span>
+        <span data-i18n="statHeight">公分，敏捷型選手</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number" data-count="10">0</span>
+        <span data-i18n="statYears">年桌球練習經驗</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number stat-text" data-i18n="statClassRank">班際第三</span>
+        <span data-i18n="statClubs">桌球賽代表成績</span>
+      </div>
+    </section>
+
+    <section class="about section-band" id="about" aria-labelledby="aboutTitle">
+      <div class="section-heading">
+        <p class="eyebrow" data-i18n="aboutEyebrow">ABOUT</p>
+        <h2 id="aboutTitle" data-i18n="aboutTitle">把專注力練成自己的節奏。</h2>
+      </div>
+
+      <div class="about-grid">
+        <article class="glass-panel reveal">
+          <span class="panel-kicker" data-i18n="schoolZeroLabel">國小</span>
+          <h3 data-i18n="schoolZero">大勇國小</h3>
+          <p data-i18n="schoolZeroText">從國小開始接觸桌球，第一次感受到速度、旋轉與專注力的魅力，也養成穩定練習的習慣。</p>
+        </article>
+        <article class="glass-panel reveal">
+          <span class="panel-kicker" data-i18n="schoolOneLabel">國中</span>
+          <h3 data-i18n="schoolOne">大成國中</h3>
+          <p data-i18n="schoolOneText">延續國小累積的桌球基礎，在社團與班級活動中練習表達，學會把每一次失誤拆成下一球的調整。</p>
+        </article>
+        <article class="glass-panel reveal">
+          <span class="panel-kicker" data-i18n="schoolTwoLabel">高中</span>
+          <h3 data-i18n="schoolTwo">桃園高中</h3>
+          <p data-i18n="schoolTwoText">對資訊、影像剪輯與簡報設計產生興趣，喜歡把複雜想法整理成清楚、有畫面感的內容。</p>
+        </article>
+        <article class="glass-panel wide reveal">
+          <span class="panel-kicker" data-i18n="personalityLabel">個性</span>
+          <h3 data-i18n="personality">冷靜觀察，快速出手。</h3>
+          <p data-i18n="personalityText">江懿宸是一位桃園學生，週末常在球館練習反手快撥，平日會記錄訓練筆記、整理歌單、研究手機攝影與網頁動態效果。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="life" id="life" aria-labelledby="lifeTitle">
+      <div class="section-heading sticky-heading">
+        <p class="eyebrow" data-i18n="lifeEyebrow">HIGHLIGHTS</p>
+        <h2 id="lifeTitle" data-i18n="lifeTitle">看這裡，畫重點。</h2>
+      </div>
+
+      <div class="feature-rail">
+        <article class="feature-card">
+          <span>01</span>
+          <h3 data-i18n="featureOneTitle">桌球節奏</h3>
+          <p data-i18n="featureOneText">最喜歡中近台快速相持，座右銘是「先站穩，再加速」。</p>
+        </article>
+        <article class="feature-card">
+          <span>02</span>
+          <h3 data-i18n="featureTwoTitle">影像與設計</h3>
+          <p data-i18n="featureTwoText">擅長用手機拍攝短片，偏好乾淨構圖、強烈節奏與俐落轉場。</p>
+        </article>
+        <article class="feature-card">
+          <span>03</span>
+          <h3 data-i18n="featureThreeTitle">學習計畫</h3>
+          <p data-i18n="featureThreeText">正在學 HTML、CSS、JavaScript，想做出能被朋友真的使用的小工具。</p>
+        </article>
+        <article class="feature-card">
+          <span>04</span>
+          <h3 data-i18n="featureFourTitle">班際成績</h3>
+          <p data-i18n="featureFourText">在班際桌球賽拿下第三名，把平常訓練的反應、穩定度與節奏感發揮在比賽中。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="timeline section-band" aria-labelledby="timelineTitle">
+      <div class="section-heading">
+        <p class="eyebrow" data-i18n="timelineEyebrow">PROFILE</p>
+        <h2 id="timelineTitle" data-i18n="timelineTitle">一張電子名片，放進更多細節。</h2>
+      </div>
+
+      <div class="timeline-list">
+        <div class="timeline-item reveal">
+          <time>2022</time>
+          <p data-i18n="timelineOne">加入桌球社，開始建立固定訓練菜單。</p>
+        </div>
+        <div class="timeline-item reveal">
+          <time>2024</time>
+          <p data-i18n="timelineTwo">進入桃園高中，嘗試把運動紀錄做成短影音。</p>
+        </div>
+        <div class="timeline-item reveal">
+          <time>2026</time>
+          <p data-i18n="timelineThree">開始學前端網頁，目標是做出有速度感又好讀的作品集。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contactTitle">
+      <div class="contact-copy">
+        <p class="eyebrow" data-i18n="contactEyebrow">CONTACT</p>
+        <h2 id="contactTitle" data-i18n="contactTitle">想聊天、打球、或一起做點東西？</h2>
+        <p data-i18n="contactText">歡迎透過以下方式聯絡，一起交流桌球、學習或創作計畫。</p>
+      </div>
+
+      <div class="contact-panel">
+        <a href="https://instagram.com/yichen9872" target="_blank" rel="noreferrer">
+          <span>IG</span>
+          <strong>@yichen9872</strong>
+        </a>
+        <a href="mailto:B812115015@tmu.edu.tw">
+          <span>Email</span>
+          <strong>B812115015@tmu.edu.tw</strong>
+        </a>
+        <a href="tel:0902370979">
+          <span>Phone</span>
+          <strong>0902370979</strong>
+        </a>
+        <a href="https://line.me" target="_blank" rel="noreferrer">
+          <span>LINE</span>
+          <strong>0902370979</strong>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p data-i18n="footer">© 2026 江懿宸。All rights reserved.</p>
+  </footer>
+</body>
+</html>
